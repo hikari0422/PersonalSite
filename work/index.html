@@ -44,11 +44,17 @@
 <body class="index-page">
 
     <header id="header" class="header d-flex flex-column justify-content-center">
+
+        <i class="header-toggle d-xl-none bi bi-list"></i>
+
         <nav id="navmenu" class="navmenu">
             <ul>
-                <li><a href="../index.html"><i class="bi bi-chevron-left"></i><span><i class="bi bi-house navicon"></i>Home</span></a>
+                <li><a href="../index.html" class="active"><i class="bi bi-house navicon"></i><span>Home</span></a></li>
+                <li><a href="../index.html#about"><i class="bi bi-person navicon"></i><span>About</span></a></li>
+                <li><a href="../index.html#skills"><i class="bi bi-file-earmark-text navicon"></i><span>Resume</span></a></li>
             </ul>
         </nav>
+
     </header>
 
     <main class="main">
@@ -69,10 +75,37 @@
                         <h3 class="game-title">水排序</h3>
                         <a href="waterpuzzle/WaterPuzzle.html" class="btn btn-primary" target="_blank">查看</a>
                     </div>
+
+                    <div class="game-item">
+                        <h3 class="game-title">Wiki Vision</h3>
+                        <a href="https://wikivis.benhikari.com" class="btn btn-primary" target="_blank">查看</a>
+                    </div>
                 </div>
             </div>
         </div>
     </main>
+
+    <script>
+        const headerToggleBtn = document.querySelector('.header-toggle');
+
+        if (headerToggleBtn) {
+            const headerToggle = () => {
+                document.querySelector('#header').classList.toggle('header-show');
+                headerToggleBtn.classList.toggle('bi-list');
+                headerToggleBtn.classList.toggle('bi-x');
+            };
+
+            headerToggleBtn.addEventListener('click', headerToggle);
+
+            document.querySelectorAll('#navmenu a').forEach(navmenu => {
+                navmenu.addEventListener('click', () => {
+                    if (document.querySelector('.header-show')) {
+                        headerToggle();
+                    }
+                });
+            });
+        }
+    </script>
 
 </body>
 
